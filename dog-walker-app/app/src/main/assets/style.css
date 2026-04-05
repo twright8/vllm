@@ -1,0 +1,728 @@
+/* ===== CSS Variables & Reset ===== */
+:root {
+    --primary: #FF6B35;
+    --primary-dark: #E55A2B;
+    --accent: #4ECDC4;
+    --accent-dark: #3DBDB5;
+    --green: #2ECC71;
+    --green-light: #E8F8F0;
+    --orange: #F39C12;
+    --orange-light: #FEF5E7;
+    --red: #E74C3C;
+    --gray: #95A5A6;
+    --gray-light: #ECF0F1;
+    --dark: #2C3E50;
+    --bg: #FFF8F0;
+    --card-bg: #FFFFFF;
+    --shadow: 0 2px 12px rgba(0,0,0,0.08);
+    --shadow-lg: 0 8px 32px rgba(0,0,0,0.12);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --font: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+}
+
+body {
+    font-family: var(--font);
+    background: var(--bg);
+    color: var(--dark);
+    overflow-x: hidden;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ===== Screens ===== */
+.screen {
+    display: none;
+    min-height: 100vh;
+    padding-bottom: 80px;
+}
+.screen.active {
+    display: block;
+    animation: fadeIn 0.3s ease;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes slideUp {
+    from { transform: translateY(100%); }
+    to { transform: translateY(0); }
+}
+
+@keyframes pulse {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.05); }
+}
+
+@keyframes ripple {
+    0% { box-shadow: 0 0 0 0 rgba(78,205,196,0.4); }
+    100% { box-shadow: 0 0 0 20px rgba(78,205,196,0); }
+}
+
+/* ===== Setup Screen ===== */
+.setup-container {
+    padding: 20px;
+    max-width: 420px;
+    margin: 0 auto;
+}
+
+.logo-big {
+    text-align: center;
+    padding: 40px 0 20px;
+}
+.logo-big h1 {
+    font-size: 36px;
+    color: var(--primary);
+    margin-top: 8px;
+    letter-spacing: -1px;
+}
+.tagline {
+    color: var(--gray);
+    font-size: 16px;
+    margin-top: 4px;
+}
+
+.paw-icon {
+    display: inline-block;
+}
+.paw-icon.large { font-size: 64px; }
+.paw-icon.medium { font-size: 48px; }
+.paw-icon.small { font-size: 24px; }
+
+/* ===== Cards ===== */
+.card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 20px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+}
+.card h2 {
+    font-size: 20px;
+    margin-bottom: 16px;
+    color: var(--dark);
+}
+.card h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+/* ===== Forms ===== */
+.form-group {
+    margin-bottom: 16px;
+}
+.form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 6px;
+}
+.form-group input[type="text"] {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    font-size: 16px;
+    font-family: var(--font);
+    transition: border-color 0.2s;
+    outline: none;
+}
+.form-group input[type="text"]:focus {
+    border-color: var(--primary);
+}
+
+/* ===== Pickers ===== */
+.size-picker, .energy-picker {
+    display: flex;
+    gap: 8px;
+}
+.size-btn, .energy-btn {
+    flex: 1;
+    padding: 10px;
+    border: 2px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    background: white;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font);
+}
+.size-btn.selected, .energy-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: white;
+}
+
+.tags-picker {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.tag-btn {
+    padding: 8px 14px;
+    border: 2px solid var(--gray-light);
+    border-radius: 20px;
+    background: white;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font);
+}
+.tag-btn.selected {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: white;
+}
+
+/* ===== Buttons ===== */
+.btn-primary {
+    width: 100%;
+    padding: 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 18px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+    font-family: var(--font);
+    margin-top: 8px;
+}
+.btn-primary:active {
+    background: var(--primary-dark);
+}
+
+.btn-secondary {
+    padding: 10px 20px;
+    background: var(--gray-light);
+    color: var(--dark);
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: var(--font);
+}
+
+.btn-danger {
+    padding: 10px 20px;
+    background: var(--red);
+    color: white;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    width: 100%;
+    font-family: var(--font);
+}
+
+.btn-send {
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    border: none;
+    font-size: 20px;
+    cursor: pointer;
+    flex-shrink: 0;
+}
+
+.icon-btn {
+    background: none;
+    border: none;
+    font-size: 22px;
+    cursor: pointer;
+    padding: 8px;
+    color: var(--dark);
+}
+
+/* ===== Top Bar ===== */
+.top-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 12px 16px;
+    background: var(--card-bg);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.top-bar-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+.app-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--primary);
+}
+
+/* ===== Status Card ===== */
+.status-card {
+    margin: 16px;
+}
+.dog-header {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 16px;
+}
+.dog-avatar {
+    width: 52px;
+    height: 52px;
+    border-radius: 50%;
+    background: var(--primary);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 22px;
+    font-weight: 700;
+    flex-shrink: 0;
+}
+.dog-info h2 {
+    font-size: 22px;
+    margin-bottom: 2px;
+}
+.subtle {
+    color: var(--gray);
+    font-size: 13px;
+}
+
+.status-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--gray);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-bottom: 10px;
+}
+
+.status-buttons {
+    display: flex;
+    gap: 8px;
+}
+.status-btn {
+    flex: 1;
+    padding: 14px 8px;
+    border: 2px solid var(--gray-light);
+    border-radius: var(--radius-sm);
+    background: white;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-family: var(--font);
+}
+.status-btn .status-icon {
+    display: block;
+    font-size: 24px;
+    margin-bottom: 4px;
+}
+.status-btn span:last-child {
+    font-size: 12px;
+    font-weight: 600;
+}
+
+.status-btn.home.active {
+    border-color: var(--gray);
+    background: var(--gray-light);
+}
+.status-btn.getting-ready.active {
+    border-color: var(--green);
+    background: var(--green-light);
+    animation: pulse 2s infinite;
+}
+.status-btn.walking.active {
+    border-color: var(--orange);
+    background: var(--orange-light);
+    animation: ripple 1.5s infinite;
+}
+
+/* ===== Walk Timer ===== */
+.walk-timer {
+    text-align: center;
+    margin-top: 12px;
+    padding: 12px;
+    background: var(--orange-light);
+    border-radius: var(--radius-sm);
+}
+.walk-timer.hidden { display: none; }
+#timer-display {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--orange);
+    font-variant-numeric: tabular-nums;
+}
+.timer-label {
+    display: block;
+    font-size: 12px;
+    color: var(--gray);
+    margin-top: 2px;
+}
+
+/* ===== Section Headers ===== */
+.section-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 16px;
+    margin-top: 8px;
+}
+.section-header h3 {
+    font-size: 17px;
+    font-weight: 700;
+}
+.badge {
+    background: var(--primary);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 10px;
+    border-radius: 12px;
+}
+
+/* ===== Nearby List ===== */
+.nearby-list {
+    padding: 0 16px;
+}
+.empty-state {
+    text-align: center;
+    padding: 30px 20px;
+    color: var(--gray);
+}
+.empty-state p {
+    margin-top: 8px;
+}
+
+.nearby-dog-card {
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    padding: 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    animation: fadeIn 0.3s ease;
+}
+.nearby-dog-card .dog-avatar {
+    width: 44px;
+    height: 44px;
+    font-size: 18px;
+}
+.nearby-dog-card .dog-main {
+    flex: 1;
+}
+.nearby-dog-card .dog-name {
+    font-size: 16px;
+    font-weight: 700;
+}
+.nearby-dog-card .dog-meta {
+    font-size: 12px;
+    color: var(--gray);
+}
+.nearby-dog-card .dog-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px;
+    margin-top: 4px;
+}
+.mini-tag {
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: var(--gray-light);
+    color: var(--dark);
+}
+
+.nearby-dog-card .dog-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+}
+.action-btn {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    border: none;
+    cursor: pointer;
+    font-size: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+.action-btn.star {
+    background: var(--gray-light);
+}
+.action-btn.star.favorited {
+    background: #FFF3CD;
+}
+.action-btn.wave {
+    background: var(--accent);
+    color: white;
+}
+
+.status-dot {
+    display: inline-block;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    margin-right: 4px;
+    vertical-align: middle;
+}
+.status-dot.home { background: var(--gray); }
+.status-dot.getting-ready { background: var(--green); animation: pulse 2s infinite; }
+.status-dot.walking { background: var(--orange); }
+
+/* ===== Map ===== */
+.map-container {
+    height: calc(100vh - 120px);
+    background: #E8E0D8;
+    position: relative;
+    overflow: hidden;
+}
+.map-canvas {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+.map-placeholder {
+    width: 100%;
+    height: 100%;
+    position: relative;
+}
+.map-dogs {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+}
+.map-pin {
+    position: absolute;
+    text-align: center;
+    transform: translate(-50%, -50%);
+    cursor: pointer;
+}
+.map-pin .pin-dot {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    margin: 0 auto;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+.map-pin .pin-label {
+    font-size: 11px;
+    font-weight: 700;
+    margin-top: 4px;
+    white-space: nowrap;
+    text-shadow: 0 1px 2px rgba(255,255,255,0.8);
+}
+.map-legend {
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+    padding: 12px;
+    background: var(--card-bg);
+}
+.legend-item {
+    font-size: 12px;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+.dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+.dot.green { background: var(--green); }
+.dot.orange { background: var(--orange); }
+.dot.gray { background: var(--gray); }
+
+/* ===== Chat ===== */
+.chat-list {
+    padding: 16px;
+}
+.chat-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 14px;
+    background: var(--card-bg);
+    border-radius: var(--radius);
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    cursor: pointer;
+}
+.chat-item .chat-preview {
+    flex: 1;
+}
+.chat-item .chat-name {
+    font-weight: 700;
+    font-size: 15px;
+}
+.chat-item .chat-last {
+    font-size: 13px;
+    color: var(--gray);
+    margin-top: 2px;
+}
+.chat-item .chat-time {
+    font-size: 11px;
+    color: var(--gray);
+}
+
+.convo-messages {
+    padding: 16px;
+    height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+.message {
+    max-width: 80%;
+    padding: 10px 14px;
+    border-radius: 16px;
+    margin-bottom: 8px;
+    font-size: 15px;
+    line-height: 1.4;
+    animation: fadeIn 0.2s ease;
+}
+.message.sent {
+    background: var(--primary);
+    color: white;
+    margin-left: auto;
+    border-bottom-right-radius: 4px;
+}
+.message.received {
+    background: var(--card-bg);
+    box-shadow: var(--shadow);
+    border-bottom-left-radius: 4px;
+}
+
+.chat-input-bar {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    background: var(--card-bg);
+    box-shadow: 0 -2px 8px rgba(0,0,0,0.05);
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+}
+.chat-input-bar input {
+    flex: 1;
+    padding: 12px 16px;
+    border: 2px solid var(--gray-light);
+    border-radius: 24px;
+    font-size: 15px;
+    outline: none;
+    font-family: var(--font);
+}
+.chat-input-bar input:focus {
+    border-color: var(--primary);
+}
+
+/* ===== Bottom Nav ===== */
+.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    display: flex;
+    background: var(--card-bg);
+    box-shadow: 0 -2px 12px rgba(0,0,0,0.08);
+    z-index: 100;
+}
+.nav-btn {
+    flex: 1;
+    padding: 10px;
+    text-align: center;
+    border: none;
+    background: none;
+    cursor: pointer;
+    font-family: var(--font);
+    transition: color 0.2s;
+    color: var(--gray);
+}
+.nav-btn span {
+    font-size: 22px;
+    display: block;
+}
+.nav-btn small {
+    font-size: 11px;
+    font-weight: 600;
+}
+.nav-btn.active {
+    color: var(--primary);
+}
+
+/* ===== Settings ===== */
+.settings-content {
+    padding: 16px;
+}
+.range-control {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+}
+.range-control input[type="range"] {
+    flex: 1;
+    accent-color: var(--primary);
+}
+#range-display {
+    font-weight: 700;
+    color: var(--primary);
+    min-width: 50px;
+}
+.toggle-label {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 0;
+    font-size: 14px;
+}
+.toggle-label input[type="checkbox"] {
+    accent-color: var(--primary);
+    width: 18px;
+    height: 18px;
+}
+.danger-zone {
+    border: 2px solid var(--red);
+    background: #FFF5F5;
+}
+
+/* ===== Utility ===== */
+.hidden { display: none !important; }
+
+/* Color variations for dog avatars */
+.avatar-1 { background: #FF6B35; }
+.avatar-2 { background: #4ECDC4; }
+.avatar-3 { background: #9B59B6; }
+.avatar-4 { background: #3498DB; }
+.avatar-5 { background: #E74C3C; }
+.avatar-6 { background: #2ECC71; }
+.avatar-7 { background: #F39C12; }
+.avatar-8 { background: #1ABC9C; }

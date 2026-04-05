@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+    <title>Paws Out</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Splash / Setup Screen -->
+    <div id="screen-setup" class="screen active">
+        <div class="setup-container">
+            <div class="logo-big">
+                <div class="paw-icon large">&#128062;</div>
+                <h1>Paws Out</h1>
+                <p class="tagline">Signal your walk. Find your pack.</p>
+            </div>
+            <form id="dog-form" class="card">
+                <h2>Add Your Dog</h2>
+                <div class="form-group">
+                    <label for="dog-name">Dog's Name</label>
+                    <input type="text" id="dog-name" placeholder="e.g. Buddy" required maxlength="20">
+                </div>
+                <div class="form-group">
+                    <label for="dog-breed">Breed</label>
+                    <input type="text" id="dog-breed" placeholder="e.g. Golden Retriever" maxlength="30">
+                </div>
+                <div class="form-group">
+                    <label>Size</label>
+                    <div class="size-picker">
+                        <button type="button" class="size-btn" data-size="small">Small</button>
+                        <button type="button" class="size-btn" data-size="medium">Medium</button>
+                        <button type="button" class="size-btn selected" data-size="large">Large</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Energy Level</label>
+                    <div class="energy-picker">
+                        <button type="button" class="energy-btn" data-energy="chill">Chill</button>
+                        <button type="button" class="energy-btn selected" data-energy="moderate">Moderate</button>
+                        <button type="button" class="energy-btn" data-energy="hyper">Hyper!</button>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>Compatibility Tags</label>
+                    <div class="tags-picker">
+                        <button type="button" class="tag-btn" data-tag="friendly">Friendly</button>
+                        <button type="button" class="tag-btn" data-tag="shy">Shy</button>
+                        <button type="button" class="tag-btn" data-tag="puppy">Puppy</button>
+                        <button type="button" class="tag-btn" data-tag="senior">Senior</button>
+                        <button type="button" class="tag-btn" data-tag="good-with-small">Good w/ Small</button>
+                        <button type="button" class="tag-btn" data-tag="good-with-big">Good w/ Big</button>
+                        <button type="button" class="tag-btn" data-tag="nervous">Nervous</button>
+                        <button type="button" class="tag-btn" data-tag="playful">Playful</button>
+                        <button type="button" class="tag-btn" data-tag="on-leash-only">On-Leash Only</button>
+                    </div>
+                </div>
+                <button type="submit" class="btn-primary">Let's Go!</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Main Dashboard -->
+    <div id="screen-dashboard" class="screen">
+        <!-- Top Bar -->
+        <header class="top-bar">
+            <div class="top-bar-left">
+                <span class="paw-icon small">&#128062;</span>
+                <span class="app-title">Paws Out</span>
+            </div>
+            <div class="top-bar-right">
+                <button id="btn-settings" class="icon-btn" title="Settings">&#9881;</button>
+            </div>
+        </header>
+
+        <!-- My Dog Status Card -->
+        <div id="my-dog-card" class="card status-card">
+            <div class="dog-header">
+                <div class="dog-avatar" id="my-dog-avatar">B</div>
+                <div class="dog-info">
+                    <h2 id="my-dog-name-display">Buddy</h2>
+                    <p id="my-dog-details" class="subtle">Golden Retriever - Large</p>
+                </div>
+            </div>
+            <div class="status-section">
+                <p class="status-label">Your Status</p>
+                <div class="status-buttons">
+                    <button class="status-btn home" data-status="home" id="btn-home">
+                        <span class="status-icon">&#127968;</span>
+                        <span>Home</span>
+                    </button>
+                    <button class="status-btn getting-ready" data-status="getting-ready" id="btn-getting-ready">
+                        <span class="status-icon">&#128085;</span>
+                        <span>Getting Ready</span>
+                    </button>
+                    <button class="status-btn walking" data-status="walking" id="btn-walking">
+                        <span class="status-icon">&#129454;</span>
+                        <span>Walking!</span>
+                    </button>
+                </div>
+            </div>
+            <div id="walk-timer" class="walk-timer hidden">
+                <span id="timer-display">00:00</span>
+                <span class="timer-label">walk time</span>
+            </div>
+        </div>
+
+        <!-- Nearby Dogs Section -->
+        <div class="section-header">
+            <h3>Nearby Dogs</h3>
+            <span id="nearby-count" class="badge">0</span>
+        </div>
+
+        <div id="nearby-list" class="nearby-list">
+            <div class="empty-state">
+                <div class="paw-icon medium">&#128054;</div>
+                <p>No dogs nearby yet.</p>
+                <p class="subtle">Set your status and dogs in your area will appear here!</p>
+            </div>
+        </div>
+
+        <!-- Favorites Section -->
+        <div class="section-header">
+            <h3>Favorite Dogs</h3>
+            <span id="fav-count" class="badge">0</span>
+        </div>
+
+        <div id="favorites-list" class="nearby-list">
+            <div class="empty-state">
+                <div class="paw-icon medium">&#11088;</div>
+                <p>No favorites yet.</p>
+                <p class="subtle">Tap the star on a nearby dog to add them!</p>
+            </div>
+        </div>
+
+        <!-- Bottom Nav -->
+        <nav class="bottom-nav">
+            <button class="nav-btn active" data-tab="home-tab">
+                <span>&#127968;</span>
+                <small>Home</small>
+            </button>
+            <button class="nav-btn" data-tab="map-tab">
+                <span>&#128506;</span>
+                <small>Map</small>
+            </button>
+            <button class="nav-btn" data-tab="chat-tab">
+                <span>&#128172;</span>
+                <small>Chat</small>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Map Screen -->
+    <div id="screen-map" class="screen">
+        <header class="top-bar">
+            <button id="btn-back-map" class="icon-btn">&#8592;</button>
+            <span class="app-title">Paw Prints Map</span>
+        </header>
+        <div id="map-container" class="map-container">
+            <div class="map-placeholder">
+                <div id="map-canvas" class="map-canvas"></div>
+                <div id="map-dogs" class="map-dogs"></div>
+            </div>
+        </div>
+        <div class="map-legend">
+            <span class="legend-item"><span class="dot green"></span> Getting Ready</span>
+            <span class="legend-item"><span class="dot orange"></span> Walking</span>
+            <span class="legend-item"><span class="dot gray"></span> Home</span>
+        </div>
+    </div>
+
+    <!-- Chat Screen -->
+    <div id="screen-chat" class="screen">
+        <header class="top-bar">
+            <button id="btn-back-chat" class="icon-btn">&#8592;</button>
+            <span class="app-title">Dog Chat</span>
+        </header>
+        <div id="chat-list" class="chat-list">
+            <div class="empty-state">
+                <div class="paw-icon medium">&#128172;</div>
+                <p>No messages yet.</p>
+                <p class="subtle">Tap "Wave" on a nearby dog to start a chat!</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chat Conversation Screen -->
+    <div id="screen-conversation" class="screen">
+        <header class="top-bar">
+            <button id="btn-back-convo" class="icon-btn">&#8592;</button>
+            <span class="app-title" id="convo-title">Chat</span>
+        </header>
+        <div id="convo-messages" class="convo-messages"></div>
+        <div class="chat-input-bar">
+            <input type="text" id="chat-input" placeholder="Woof something nice...">
+            <button id="btn-send" class="btn-send">&#10148;</button>
+        </div>
+    </div>
+
+    <!-- Settings Screen -->
+    <div id="screen-settings" class="screen">
+        <header class="top-bar">
+            <button id="btn-back-settings" class="icon-btn">&#8592;</button>
+            <span class="app-title">Settings</span>
+        </header>
+        <div class="settings-content">
+            <div class="card">
+                <h3>Your Dog</h3>
+                <p id="settings-dog-info"></p>
+                <button id="btn-edit-dog" class="btn-secondary">Edit Dog Profile</button>
+            </div>
+            <div class="card">
+                <h3>Neighborhood Range</h3>
+                <p class="subtle">How far to look for other dogs</p>
+                <div class="range-control">
+                    <input type="range" id="range-slider" min="100" max="2000" value="500" step="100">
+                    <span id="range-display">500m</span>
+                </div>
+            </div>
+            <div class="card">
+                <h3>Notifications</h3>
+                <label class="toggle-label">
+                    <input type="checkbox" id="notify-getting-ready" checked>
+                    <span>Alert when favorites are getting ready</span>
+                </label>
+                <label class="toggle-label">
+                    <input type="checkbox" id="notify-walking" checked>
+                    <span>Alert when favorites start walking</span>
+                </label>
+            </div>
+            <div class="card">
+                <h3>Privacy</h3>
+                <p class="subtle">Your exact location is never shared. Only a general area zone is visible to other users.</p>
+                <label class="toggle-label">
+                    <input type="checkbox" id="show-on-map" checked>
+                    <span>Show my dog on the map</span>
+                </label>
+            </div>
+            <div class="card danger-zone">
+                <button id="btn-reset" class="btn-danger">Reset All Data</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
